@@ -1,64 +1,54 @@
-import { useEffect, lazy, Suspense } from 'react';
-import Lenis from 'lenis';
-import gsap from 'gsap';
-import { SectionBoundary } from './components';
+import { useEffect } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Navbar from './components/Navbar'
+import SectionBoundary from './components/SectionBoundary'
+import { initSmoothScroll } from './lib/smoothScroll'
+import Hero from './sections/Hero/Hero'
+import About from './sections/About/About'
+import Skills from './sections/Skills/Skills'
+import Services from './sections/Services/Services'
+import Projects from './sections/Projects/Projects'
+import Journey from './sections/Journey/Journey'
+import Contact from './sections/Contact/Contact'
+import InkStatement from './interludes/InkStatement/InkStatement'
+import InkMarquee from './interludes/InkMarquee/InkMarquee'
+import StampSlam from './interludes/StampSlam/StampSlam'
+import GitLog from './interludes/GitLog/GitLog'
+import Rewind from './interludes/Rewind/Rewind'
+import Meet from './interludes/Meet/Meet'
 
-// Hero eagerly load karo — above the fold hai
-import Hero from './pages/home';
+gsap.registerPlugin(ScrollTrigger)
 
-// Baaki sab lazy load karo
-const About         = lazy(() => import('./pages/about'));
-const SkillsPage    = lazy(() => import('./pages/skill'));
-const ServicesPage  = lazy(() => import('./pages/services'));
-const PremiumProjects = lazy(() => import('./pages/project'));
-const ExperiencePage  = lazy(() => import('./pages/experience'));
-const CertificatesPage = lazy(() => import('./pages/certificate'));
-const DeveloperSignal = lazy(() => import('./pages/testimonials'));
-const PricingPage   = lazy(() => import('./pages/pricing'));
-const ConnectPage   = lazy(() => import('./pages/connect'));
+export default function App() {
+  /* pinned sections (Journey, Contact) measure the page: re-measure once fonts and images have settled */
+  useEffect(() => initSmoothScroll(), [])
 
-function App() {
   useEffect(() => {
-    // LENIS + GSAP — sahi tarika (double tick nahi hoga)
-    const lenis = new Lenis({
-      duration: 1.2,
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    });
+    const refresh = () => ScrollTrigger.refresh()
+    document.fonts?.ready.then(refresh)
+    window.addEventListener('load', refresh)
+    return () => window.removeEventListener('load', refresh)
+  }, [])
 
-    // SAHI TARIKA: GSAP ticker mein lenis.raf integrate karo
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
-    gsap.ticker.lagSmoothing(0);
-
-    return () => {
-      lenis.destroy();
-      gsap.ticker.remove((time) => lenis.raf(time * 1000));
-    };
-  }, []);
-
-  // Har section apni SectionBoundary mein wrapped hai — agar kisi ek section
-  // ka WebGL/canvas background kisi purane GPU ya browser pe fail ho jaaye,
-  // toh sirf wahi section skip hoga, neeche ke saare sections normally render
-  // hote rahenge (poora page blank nahi hoga).
+  /* Each section sits in its own SectionBoundary: if one section's WebGL/canvas fails on an old GPU,
+     only that section is skipped and the rest of the page keeps rendering. */
   return (
     <>
-      <Hero />
-      <Suspense fallback={null}>
-        <SectionBoundary name="about"><About /></SectionBoundary>
-        <SectionBoundary name="skill"><SkillsPage /></SectionBoundary>
-        <SectionBoundary name="services"><ServicesPage /></SectionBoundary>
-        <SectionBoundary name="project"><PremiumProjects /></SectionBoundary>
-        <SectionBoundary name="experience"><ExperiencePage /></SectionBoundary>
-        <SectionBoundary name="certificate"><CertificatesPage /></SectionBoundary>
-        <SectionBoundary name="testimonials"><DeveloperSignal /></SectionBoundary>
-        <SectionBoundary name="pricing"><PricingPage /></SectionBoundary>
-        <SectionBoundary name="connect"><ConnectPage /></SectionBoundary>
-      </Suspense>
+      <Navbar />
+      <SectionBoundary name="hero"><Hero /></SectionBoundary>
+      <SectionBoundary name="ink-statement"><InkStatement /></SectionBoundary>
+      <SectionBoundary name="about"><About /></SectionBoundary>
+      <SectionBoundary name="ink-marquee"><InkMarquee /></SectionBoundary>
+      <SectionBoundary name="services"><Services /></SectionBoundary>
+      <SectionBoundary name="stamp-slam"><StampSlam /></SectionBoundary>
+      <SectionBoundary name="skills"><Skills /></SectionBoundary>
+      <SectionBoundary name="git-log"><GitLog /></SectionBoundary>
+      <SectionBoundary name="projects"><Projects /></SectionBoundary>
+      <SectionBoundary name="rewind"><Rewind /></SectionBoundary>
+      <SectionBoundary name="journey"><Journey /></SectionBoundary>
+      <SectionBoundary name="meet"><Meet /></SectionBoundary>
+      <SectionBoundary name="contact"><Contact /></SectionBoundary>
     </>
-  );
+  )
 }
-
-export default App;

@@ -1,0 +1,16 @@
+
+.sec-ink-marquee{--bg:#f2f1ee;--ink:#121212;--mute:rgba(18,18,18,.45);--accent:#c4441f}
+.sec-ink-marquee{background:var(--bg);color:var(--ink);font-family:'Mona Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.sec-ink-marquee .gap{height:70vh}
+
+.sec-ink-marquee .mq{padding:12vh 0;overflow:hidden}
+.sec-ink-marquee .row{overflow:hidden;white-space:nowrap}
+.sec-ink-marquee .trk{display:flex;width:max-content;align-items:center;will-change:transform}
+.sec-ink-marquee .wd{display:inline-block;padding:0 .12em;cursor:default;transition:color .5s,-webkit-text-stroke-color .5s}
+.sec-ink-marquee .dt{display:inline-block;width:.16em;height:.16em;border-radius:50%;background:var(--accent);flex:none;margin:0 .1em}
+.sec-ink-marquee .a .wd{font:italic 400 clamp(80px,14vw,230px)/1.05 'Instrument Serif',serif;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.sec-ink-marquee .a .wd:hover{color:var(--ink)}
+.sec-ink-marquee .a .dt{font-size:clamp(80px,14vw,230px)}
+.sec-ink-marquee .b .wd{font:900 clamp(66px,11.5vw,190px)/1.05 'Mona Sans',sans-serif;letter-spacing:-.05em;text-transform:uppercase}
+.sec-ink-marquee .b .wd:hover{color:var(--accent)}
+.sec-ink-marquee .b .dt{font-size:clamp(66px,11.5vw,190px);background:var(--ink)}

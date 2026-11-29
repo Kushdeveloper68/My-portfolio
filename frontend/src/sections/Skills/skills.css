@@ -1,0 +1,120 @@
+
+.sec-skills{
+  --bg:#f2f1ee;
+  --ink:#121212;
+  --mute:#5f5e5a;
+  /* with the ink on, text is drawn with "difference": --d is paper minus ink, --dm is paper minus the muted grey */
+  --d:#e0dfdc;
+  --dm:#939394;
+  --ease:cubic-bezier(.7,0,.2,1);
+  --lift:cubic-bezier(.2,.8,.2,1);
+}
+.sec-skills{background:var(--bg);color:var(--ink);font-family:'Mona Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.sec-skills ::selection{background:var(--ink);color:var(--bg)}
+
+.sec-skills .fluid{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+.sec-skills .skills{position:relative;max-width:1360px;margin:0 auto;padding:clamp(72px,12vh,120px) 5vw clamp(24px,4vh,40px)}
+
+.sec-skills .head h2{
+  font-family:'Instrument Serif',serif;font-weight:400;
+  font-size:clamp(46px,8vw,118px);line-height:.92;letter-spacing:-.03em;
+}
+.sec-skills .head h2 em{font-style:italic}
+
+/* columns: no lines, no boxes, just type and space */
+.sec-skills .panels{display:flex;height:min(62vh,580px);min-height:440px;margin-top:clamp(36px,6vh,64px)}
+.sec-skills .p{position:relative;flex:1;overflow:hidden;cursor:pointer;outline:none;transition:flex 1.05s var(--ease)}
+.sec-skills .p.on{flex:5.4}
+
+.sec-skills .num{position:absolute;top:0;left:0;font-size:13px;letter-spacing:.1em;color:var(--mute);font-variant-numeric:tabular-nums}
+.sec-skills .vt{
+  position:absolute;left:0;bottom:0;
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  font-size:clamp(24px,2.8vw,40px);font-weight:500;letter-spacing:-.01em;white-space:nowrap;
+  color:var(--mute);
+  transition:opacity .35s ease,color .35s ease,transform .75s var(--lift);
+}
+.sec-skills .p:hover:not(.on) .vt{color:var(--ink);transform:translateY(-10px) rotate(180deg)}
+.sec-skills .p:focus-visible .vt{text-decoration:underline;text-underline-offset:.18em}
+.sec-skills .p.on .vt{opacity:0}
+
+/* the open column: fixed width so text never reflows mid animation */
+.sec-skills .body{position:absolute;left:0;top:0;bottom:0;width:min(640px,52vw);padding-top:56px;pointer-events:none}
+.sec-skills .p.on .body{pointer-events:auto}
+.sec-skills .body h3,
+.sec-skills .body .d,
+.sec-skills .ic,
+.sec-skills .t span{
+  opacity:0;transform:translateY(16px);filter:blur(5px);
+  transition:opacity .3s ease,transform .55s var(--lift),filter .35s ease;
+}
+.sec-skills .p.on .body h3,
+.sec-skills .p.on .body .d,
+.sec-skills .p.on .ic,
+.sec-skills .p.on .t span{opacity:1;transform:none;filter:none}
+.sec-skills .body h3{
+  font-family:'Instrument Serif',serif;font-weight:400;
+  font-size:clamp(38px,4.6vw,66px);line-height:1;letter-spacing:-.02em;
+}
+.sec-skills .body h3 em{font-style:italic}
+.sec-skills .p.on .body h3{transition:opacity .6s .3s ease,transform .85s .3s var(--lift),filter .6s .3s ease}
+.sec-skills .body .d{margin-top:14px;max-width:420px;font-size:15px;line-height:1.6;color:var(--mute)}
+.sec-skills .p.on .body .d{transition:opacity .6s .4s ease,transform .85s .4s var(--lift),filter .6s .4s ease}
+
+.sec-skills .icons{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:26px 14px}
+.sec-skills .t{display:flex;flex-direction:column;align-items:center;gap:10px}
+.sec-skills .ic{width:64px;height:64px;border-radius:15px;overflow:hidden;display:grid;place-items:center}
+.sec-skills .ic img{display:block;width:64px;height:64px;filter:grayscale(1);transition:filter .5s ease,transform .65s var(--lift)}
+.sec-skills .ic b{font-size:17px;font-weight:600}
+.sec-skills .t span{font-size:12px;letter-spacing:.04em;color:var(--mute);transition:opacity .3s ease,transform .55s var(--lift),filter .35s ease,color .3s}
+.sec-skills .p.on .ic{transition:opacity .6s calc(.5s + var(--i)*45ms) ease,transform .8s calc(.42s + var(--i)*60ms) var(--lift),filter .6s calc(.42s + var(--i)*60ms) ease}
+.sec-skills .p.on .t span{transition:opacity .6s calc(.58s + var(--i)*45ms) ease,transform .8s calc(.5s + var(--i)*60ms) var(--lift),filter .6s calc(.5s + var(--i)*60ms) ease,color .3s}
+.sec-skills .p.on .t:hover .ic{transform:translateY(-8px);transition:transform .6s var(--lift)}
+.sec-skills .t:hover .ic img{filter:none;transform:scale(1.06)}
+.sec-skills .t:hover span{color:var(--ink)}
+
+.sec-skills .marquee{overflow:hidden;width:100%;margin-top:clamp(56px,9vh,96px);color:var(--ink);white-space:nowrap}
+.sec-skills .marquee-track{display:flex;width:max-content;animation:sec-skills-skill-marquee 34s linear infinite;will-change:transform}
+.sec-skills .marquee-line{display:flex;align-items:center;gap:30px;padding-right:30px;font-family:'Instrument Serif',serif;font-size:clamp(25px,3.2vw,43px);line-height:1;letter-spacing:-.025em}
+.sec-skills .marquee-line em{font-style:italic}
+.sec-skills .marquee-dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.45;flex:none}
+@keyframes sec-skills-skill-marquee{to{transform:translateX(-50%)}}
+.sec-skills .marquee:hover .marquee-track{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.sec-skills .marquee-track{animation:none}}
+
+/* ---------- ink: text flips to white inside the liquid, same as the hero ---------- */
+.sec-skills.inkon .head h2,
+.sec-skills.inkon .vt,
+.sec-skills.inkon .num,
+.sec-skills.inkon .body h3,
+.sec-skills.inkon .body .d,
+.sec-skills.inkon .t span,
+.sec-skills.inkon .marquee-track{mix-blend-mode:difference}
+.sec-skills.inkon .head h2,
+.sec-skills.inkon .body h3,
+.sec-skills.inkon .marquee-line{color:var(--d)}
+.sec-skills.inkon .vt,
+.sec-skills.inkon .num,
+.sec-skills.inkon .body .d,
+.sec-skills.inkon .t span{color:var(--dm)}
+.sec-skills.inkon .p:hover:not(.on) .vt,
+.sec-skills.inkon .t:hover span{color:var(--d)}
+
+@media(max-width:800px){
+  /* accordion: each row is a grid whose second track grows from 0 to the content's own height, so nothing is ever clipped */
+  .sec-skills .panels{display:block;height:auto;min-height:0;overflow-anchor:none}
+  .sec-skills .p{display:grid;grid-template-rows:64px 0fr;flex:none;-webkit-tap-highlight-color:transparent;transition:grid-template-rows .8s var(--ease)}
+  .sec-skills .p.on{grid-template-rows:64px 1fr}
+  .sec-skills .vt{writing-mode:horizontal-tb;transform:none;left:44px;bottom:auto;top:0;font-size:24px;line-height:64px}
+  .sec-skills .p:hover:not(.on) .vt{transform:none}
+  .sec-skills .num{top:0;line-height:64px}
+  .sec-skills .body{position:relative;left:auto;top:auto;bottom:auto;grid-row:2;width:100%;min-height:0;overflow:hidden;padding:0}
+  .sec-skills .body h3{margin-top:4px}
+  .sec-skills .icons{margin-top:28px;padding-bottom:36px;grid-template-columns:repeat(4,1fr);gap:22px 8px}
+  .sec-skills .body h3,
+.sec-skills .body .d,
+.sec-skills .ic,
+.sec-skills .t span{filter:none!important}
+  .sec-skills .marquee-line{font-size:29px;gap:20px;padding-right:20px}
+}

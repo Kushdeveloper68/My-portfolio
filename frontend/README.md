@@ -1,121 +1,52 @@
-# My Portfolio
+# Kush Pandit: Portfolio (React + Vite)
 
-A modern, animated personal portfolio built with React and Vite. This project is designed to showcase professional experience, featured projects, certifications, services, testimonials, pricing, and contact details in one polished single-page experience.
+Seven sections converted 1:1 from the HTML designs, joined by six scroll interludes:
 
-The interface uses a dark cinematic theme with layered visual effects, smooth reveal animations, and section-specific ambient backgrounds to keep the page expressive without losing readability.
-
-## Live Sections
-
-- Hero introduction with animated background and call-to-action buttons
-- About section with stats, skills, and social links
-- Skills section with capability cards, tool highlights, and animated orbs
-- Services section with service cards and a scrolling ticker
-- Projects section with featured work and image previews
-- Experience section with timeline-style career milestones
-- Certificates section with certification and internship highlights
-- Testimonials section with client and collaborator feedback
-- Pricing section with plan comparison cards
-- Contact section with a form and social links
-
-## Features
-
-- Single-page portfolio layout with smooth anchor navigation
-- Dark theme with consistent black section backgrounds and glowing accents
-- Responsive design for desktop, tablet, and mobile screens
-- Animated hero, scroll reveals, floating elements, and card interactions
-- Data-driven sections for projects, services, certificates, and testimonials
-- Lazy-loaded images and external links with safe target handling
-- Contact form integration through Formspree
-
-## Tech Stack
-
-- React 19
-- Vite
-- Tailwind CSS 4
-- Formspree
-- OGL / Three.js ecosystem components for visual effects
-
-## Project Structure
-
-```text
-src/
-	App.jsx
-	main.jsx
-	index.css
-	components/
-	pages/
-```
-
-Important page modules:
-
-- `pages/home.jsx` - hero section and navigation
-- `pages/about.jsx` - introduction and personal summary
-- `pages/skill.jsx` - skills and capability showcase
-- `pages/services.jsx` - service offerings
-- `pages/project.jsx` - project portfolio
-- `pages/experience.jsx` - timeline and experience
-- `pages/certificate.jsx` - certificates and internships
-- `pages/testimonials.jsx` - testimonials and trust indicators
-- `pages/pricing.jsx` - pricing plans
-- `pages/connect.jsx` - contact form and social links
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18 or newer
-- npm
-
-### Installation
+**Hero** → *Ink statement* → **About** → *Ink marquee* → **Services** → *Stamp slam* → **Skills** → *Git log* → **Projects** → *Rewind* → **Journey** → *Meet* → **Contact**
+Same CSS, same animations (GSAP, Matter.js, WebGL fluid ink, ScrollTrigger). Content comes from the old portfolio.
 
 ```bash
-git clone <your-repo-url>
-cd My-portfolio/frontend
 npm install
+npm run dev      # http://localhost:5173
+npm run build    # output in /dist
 ```
 
-### Development
+## Images / files you add yourself (in `/public`)
+| File | Used by |
+|---|---|
+| `projectImage/*.webp` | Projects cards (names listed in `public/projectImage/README.txt`) |
+| `profilepic.jpg` | About: portrait |
+| `heroback.jpg` | Hero: headline pill |
+| `developer-kush-resume.pdf` | Contact: Resume button |
+| `favicon.png`, `apple-touch-icon.png`, `og-image.png` | tab icon, share card |
 
-```bash
-npm run dev
+Missing pictures never break the layout (fallbacks are built in).
+
+## Change content: only `src/data/portfolio.js`
+Profile, socials, projects (`featured: true` = shown, the collage has 6 slots), skills, services (exactly 5), journey chapters + photos, contact (Formspree URL `meoprnge`, rolling words, trail words).
+
+## Interludes (`src/interludes/`)
+`InkStatement`, `InkMarquee`, `StampSlam`, `GitLog` come from your 4 HTML files (text/CSS only, no WebGL, so no extra GPU contexts).
+`Rewind` (years roll back from your newest project year to `journeyStartYear`) and `Meet` ("Enough about me. Your turn.", two lines meet before Contact) are new: minimal, same fonts and colours, no images. Fix over the original: the *TESTED* stamp circle is now sized to its word.
+
+## Structure
+```
+src/
+  data/portfolio.js        all content
+  lib/createFluid.js       the GPU ink simulation (one shared copy; was pasted 7x in the HTML files)
+  lib/dom.js, useNearViewport.js
+  components/              Navbar, icons, SectionBoundary
+  interludes/<Name>/       the 6 scroll transitions (same pattern)
+  sections/<Name>/         <Name>.jsx (markup) + <name>.css (scoped) + <name>Engine.js (animation)
 ```
 
-### Production Build
+## How the sections stay out of each other's way
+- Every stylesheet is scoped to its own wrapper (`.sec-hero`, `.sec-about`, ...). Classes like `.stage`, `.ch`, `.w`, `.btn` exist in several sections without clashing; `@keyframes` are prefixed.
+- Sections with a full-screen fixed canvas (Hero, Skills, Contact) are clipped to their own box, so ink / laptop never draws over a neighbour.
+- Heavy WebGL engines (About, Skills, Services, Projects) start when the section is near the screen and free their GPU context when it is far (browsers allow ~16). Journey and Contact keep their ScrollTrigger pins from page load so scroll geometry is stable.
+- Each section is wrapped in `SectionBoundary`: if one fails on an old GPU, the rest of the page still renders.
 
-```bash
-npm run build
-```
-
-### Preview Build
-
-```bash
-npm run preview
-```
-
-### Lint
-
-```bash
-npm run lint
-```
-
-## Customization
-
-You can easily personalize the portfolio by updating:
-
-- section content in `src/pages/`
-- global theme and animations in `src/index.css`
-- images in `public/`
-- contact details, GitHub links, and social profiles in the page data arrays
-
-## Deployment
-
-The project is Vite-based and can be deployed to platforms like Vercel, Netlify, or GitHub Pages with minimal changes. Build output is generated in the `dist/` directory.
-
-## Credits
-
-- Built by Kush Developer
-- Powered by React, Vite, and Tailwind CSS
-
-## Contact
-
-If you want to discuss a project, collaboration, or freelance work, use the contact section in the portfolio or connect through the social links included in the site.
+## Notes
+- Smooth-scroll lib **Lenis** (old portfolio) is not used: the new sections do their own scroll smoothing and pinning. Add it back only if you want to retest every pinned section.
+- Old sections not in the new design (Certificates, Testimonials, Pricing) are gone. Two services (Performance & SEO, plus a 6th) and two projects (Social Media, E-Commerce) are not in the new layouts' fixed slots; their data stays in `portfolio.js` (projects) for easy swapping.
+- `StrictMode` is off (dev double-mount would start the engines twice).

@@ -1,0 +1,160 @@
+
+.sec-services{
+  --bg:#f2f1ee;
+  --ink:#121212;
+  --grey:#5f5e5a;
+  --grot:'Space Grotesk','Mona Sans',sans-serif;
+  --serif:'Instrument Serif',serif;
+}
+.sec-services,
+.sec-services{background:var(--bg);color:var(--ink)}
+.sec-services{font-family:'Mona Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.sec-services ::selection{background:var(--ink);color:var(--bg)}
+
+.sec-services .services{position:relative}
+.sec-services.live .services{height:1200vh}
+.sec-services.live .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.sec-services .world{position:absolute;inset:0;will-change:transform}
+
+/* paper grain so the page never feels flat */
+.sec-services .grain{position:absolute;inset:-50%;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .07  0 0 0 0 .07  0 0 0 0 .07  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* ---------- giant stamp impressions (the background) ---------- */
+.sec-services .prints{position:absolute;inset:0;pointer-events:none}
+.sec-services .print{position:absolute;left:0;top:0;opacity:0;will-change:transform,opacity;transform-origin:50% 50%}
+.sec-services .print .ink{
+  display:block;filter:url(#rough);color:var(--ink);text-align:center;
+  border:.09em solid var(--ink);border-radius:.16em;padding:.2em .42em .24em;
+  font-family:var(--grot);font-weight:700;text-transform:uppercase;line-height:.9;letter-spacing:-.02em;
+  font-size:clamp(56px,9.5vw,170px);white-space:nowrap;
+  box-shadow:inset 0 0 0 .045em var(--bg),inset 0 0 0 .075em var(--ink);
+}
+.sec-services .print .ink small{display:block;margin-top:.14em;font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;font-size:.42em;letter-spacing:0;line-height:1}
+
+/* ---------- intro ---------- */
+.sec-services .intro{position:absolute;left:0;right:0;top:50%;text-align:center;will-change:transform,opacity}
+.sec-services .intro h2{font-family:var(--grot);font-weight:600;text-transform:uppercase;font-size:clamp(70px,17.5vw,330px);line-height:.82;letter-spacing:-.05em;
+  color:transparent;-webkit-text-stroke:1.4px var(--ink);white-space:nowrap}
+.sec-services .intro p{margin-top:clamp(18px,3vh,34px);font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.3vw,38px);letter-spacing:-.01em}
+
+/* ---------- the reel ---------- */
+.sec-services .reel{position:absolute;inset:0}
+.sec-services .row{position:absolute;left:0;right:0;top:0;text-align:center;will-change:transform,opacity;padding:0 20px}
+.sec-services .name{display:inline-block;cursor:default;background:none;border:0;color:inherit;font:inherit;padding:0}
+.sec-services .name .w{
+  font-family:var(--grot);font-weight:600;text-transform:uppercase;letter-spacing:-.045em;line-height:.92;
+  font-size:clamp(44px,7.6vw,140px);
+  color:transparent;-webkit-text-stroke:1.3px var(--ink);
+  background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-repeat;background-size:0% 100%;
+  -webkit-background-clip:text;background-clip:text;
+}
+.sec-services .name em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(22px,2.9vw,52px);letter-spacing:-.01em;margin-left:.35em;color:var(--grey);vertical-align:.12em}
+.sec-services .desc{position:absolute;left:50%;top:0;width:min(640px,86vw);text-align:center;transform-origin:50% 0;
+  font-size:clamp(17px,1.35vw,21px);line-height:1.6;color:var(--grey);will-change:transform,opacity,filter;pointer-events:none}
+.sec-services .desc b{font-weight:500;color:var(--ink)}
+
+.sec-services .outro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:clamp(24px,6vw,80px);text-align:center;opacity:0;visibility:hidden;pointer-events:none;z-index:4}
+.sec-services .o-kicker{display:flex;align-items:center;gap:14px;font:600 11px/1 var(--grot);letter-spacing:.22em;text-transform:uppercase;color:var(--grey);margin-bottom:clamp(20px,3.5vh,38px)}
+.sec-services .o-kicker i{width:clamp(24px,5vw,56px);height:1px;background:currentColor;transform:scaleX(var(--l,0));transform-origin:right}
+.sec-services .o-kicker i:last-child{transform-origin:left}
+.sec-services .o-quote{position:relative;max-width:1000px;font:400 clamp(38px,6.6vw,104px)/1 var(--serif);letter-spacing:-.035em;text-wrap:balance}
+.sec-services .o-mark{position:absolute;left:-.05em;top:-.42em;font:400 3.2em/1 var(--serif);color:var(--ink);opacity:0;filter:url(#rough);pointer-events:none;z-index:-1}
+.sec-services .wm{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .04em .16em;margin:-.08em -.04em -.16em}
+.sec-services .wi{display:inline-block;transform-origin:0 100%;will-change:transform,opacity}
+.sec-services .wm.em .wi{font-style:italic;color:var(--accent)}
+.sec-services .o-note{margin-top:clamp(18px,3vh,30px);max-width:340px;font-size:clamp(14px,1.2vw,17px);line-height:1.6;color:var(--grey)}
+.sec-services .cta-wrap{position:relative;display:inline-block;margin-top:clamp(44px,7vh,66px);will-change:transform,opacity}
+.sec-services .cta-wrap::before{content:"";position:absolute;inset:0;border-radius:999px;border:1.5px solid var(--ink);pointer-events:none;animation:sec-services-ring 2.8s cubic-bezier(.2,.6,.3,1) infinite}
+@keyframes sec-services-ring{0%{transform:scale(1);opacity:.45}70%,100%{transform:scale(1.25,1.6);opacity:0}}
+.sec-services .seal{position:absolute;top:-58px;right:-86px;width:clamp(88px,8vw,112px);height:auto;color:var(--ink);filter:url(#rough);opacity:0;pointer-events:none;font-family:var(--grot);font-weight:700}
+.sec-services .cta-button{--px:50%;--py:50%;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:22px;
+  padding:8px 8px 8px 30px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;
+  font:600 15px/1 var(--grot);letter-spacing:.01em;box-shadow:inset 0 0 0 1.5px var(--ink),0 18px 40px -18px rgba(18,18,18,.55);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),color .35s .08s}
+.sec-services .cta-fill{position:absolute;z-index:-1;left:var(--px);top:var(--py);width:0;height:0;border-radius:50%;background:var(--bg);
+  transform:translate(-50%,-50%);transition:width .65s cubic-bezier(.2,.7,.2,1),height .65s cubic-bezier(.2,.7,.2,1)}
+.sec-services .cta-label{position:relative;display:block;height:1.25em;line-height:1.25;overflow:hidden}
+.sec-services .cta-label span{display:block;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.sec-services .cta-label span+span{position:absolute;left:0;top:100%}
+.sec-services .cta-arrow{position:relative;display:grid;place-items:center;width:46px;height:46px;overflow:hidden;border-radius:50%;background:var(--bg);color:var(--ink);font-size:20px;transition:background .35s,color .35s}
+.sec-services .cta-arrow i{grid-area:1/1;font-style:normal;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.sec-services .cta-arrow i+i{transform:translate(-160%,160%)}
+.sec-services .cta-shine{position:absolute;z-index:1;top:0;bottom:0;left:0;width:36%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:translateX(-160%) skewX(-20deg);animation:sec-services-shine 4s ease-in-out 1s infinite}
+@keyframes sec-services-shine{0%,55%{transform:translateX(-160%) skewX(-20deg)}100%{transform:translateX(480%) skewX(-20deg)}}
+.sec-services .cta-button:active{transform:scale(.96)!important}
+.sec-services .cta-button:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+@media (hover:hover){
+  .sec-services .cta-button:hover{color:var(--ink)}
+  .sec-services .cta-button:hover .cta-fill{width:720px;height:720px}
+  .sec-services .cta-button:hover .cta-label span{transform:translateY(-100%)}
+  .sec-services .cta-button:hover .cta-arrow{background:var(--ink);color:var(--bg)}
+  .sec-services .cta-button:hover .cta-arrow i:first-child{transform:translate(160%,-160%)}
+  .sec-services .cta-button:hover .cta-arrow i+i{transform:none}
+}
+@media (max-width:760px){
+  .sec-services .o-quote{font-size:clamp(36px,10.5vw,60px)}
+  .sec-services .seal{top:-66px;right:-30px;width:84px}
+  .sec-services .cta-button{font-size:14px;padding-left:24px}
+}
+.sec-services .fb-quote{margin:0 auto 32px;max-width:760px;font:400 clamp(34px,7vw,64px)/1 var(--serif);letter-spacing:-.03em}
+.sec-services .fb-quote em{color:var(--accent)}
+.sec-services .fallback .cta-button{margin-top:0}
+
+@media (max-width:760px){
+  .sec-services.live .services{height:1100vh}
+  .sec-services .name .w{font-size:clamp(38px,12vw,64px);display:block}
+  .sec-services .name em{display:block;margin:6px 0 0;font-size:22px;vertical-align:0}
+  .sec-services .desc{font-size:16px;line-height:1.55}
+  .sec-services .intro h2{-webkit-text-stroke:1.1px var(--ink)}
+  .sec-services .print .ink{font-size:clamp(44px,15vw,80px)}
+}
+
+/* ---------- static fallback ---------- */
+.sec-services .fallback{display:none;padding:96px 24px;text-align:center}
+.sec-services:not(.live) .stage{display:none}
+.sec-services:not(.live) .fallback{display:block}
+.sec-services .fallback .w{color:var(--ink);-webkit-text-stroke:0;background:none}
+.sec-services .fallback article{margin:0 auto 64px}
+.sec-services .fallback .desc{position:static;transform:none;margin:18px auto 0}
+/* ---------- ink: the hero's liquid, text flips to white inside it ---------- */
+.sec-services{--d:#e0dfdc;--dm:#939394;--accent:#c4441f}
+.sec-services .world{background:var(--bg)}
+.sec-services .fluid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sec-services .intro{top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;will-change:auto}
+.sec-services .ch{display:inline-block;will-change:transform,opacity}
+.sec-services .reel,
+.sec-services .row{pointer-events:none}
+.sec-services .name{pointer-events:auto}
+.sec-services .outro{opacity:1;z-index:auto}
+.sec-services.inkon .ch,
+.sec-services.inkon .intro p,
+.sec-services.inkon .row,
+.sec-services.inkon .desc,
+.sec-services.inkon .o-kicker,
+.sec-services.inkon .o-note,
+.sec-services.inkon .o-mark,
+.sec-services.inkon .cta-wrap,
+.sec-services.inkon .wm:not(.em) .wi{mix-blend-mode:difference}
+.sec-services.inkon .intro p{color:var(--d)}
+.sec-services.inkon .name .w{-webkit-text-stroke-color:var(--d);background-image:linear-gradient(var(--d),var(--d))}
+.sec-services.inkon .name em,
+.sec-services.inkon .desc,
+.sec-services.inkon .o-kicker,
+.sec-services.inkon .o-note{color:var(--dm)}
+.sec-services.inkon .desc b,
+.sec-services.inkon .o-mark,
+.sec-services.inkon .wm:not(.em) .wi{color:var(--d)}
+/* the closing block is drawn as a photographic negative, so it reads correctly on paper and flips inside the ink */
+.sec-services.inkon .cta-wrap::before{border-color:var(--d)}
+.sec-services.inkon .seal{color:var(--d)}
+.sec-services.inkon .cta-button{background:var(--d);color:#000;box-shadow:inset 0 0 0 1.5px var(--d),0 18px 40px -18px rgba(224,223,220,.55)}
+.sec-services.inkon .cta-fill{background:#000}
+.sec-services.inkon .cta-arrow{background:#000;color:var(--d)}
+.sec-services.inkon .cta-shine{background:linear-gradient(100deg,transparent,rgba(0,0,0,.28),transparent)}
+@media (hover:hover){
+  .sec-services.inkon .cta-button:hover{color:var(--d)}
+  .sec-services.inkon .cta-button:hover .cta-arrow{background:var(--d);color:#000}
+}

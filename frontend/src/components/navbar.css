@@ -1,0 +1,93 @@
+.nav,.skip{
+  --bg:#f2f1ee;--ink:#121212;--d:#e0dfdc;
+  --edge:clamp(20px,4vw,56px);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+.skip {
+      position: fixed;
+      left: var(--edge);
+      top: 12px;
+      z-index: 60;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 16px;
+      font-size: 14px;
+      text-decoration: none;
+      transform: translateY(-200%);
+    }
+.skip:focus {
+      transform: none;
+    }
+.nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 26px var(--edge);
+      color: var(--d);
+      mix-blend-mode: difference;
+    }
+.logo {
+      font-weight: 500;
+      font-size: 17px;
+      letter-spacing: -.01em;
+      text-decoration: none;
+    }
+.nav nav {
+      display: flex;
+      gap: clamp(18px, 3vw, 40px);
+    }
+.nav nav a {
+      position: relative;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 6px 0;
+    }
+.nav nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 1px;
+      background: currentColor;
+      transform-origin: left;
+    }
+.nav nav a::after {
+      transform: scaleX(0);
+    }
+.nav nav a:hover::after {
+      transform: scaleX(1);
+      transition: transform .45s var(--ease);
+    }
+@supports not (mix-blend-mode:difference) {
+
+      .nav {
+        color: var(--ink);
+      }
+    }
+@media (max-width:640px) {
+      .nav {
+        padding-top: 20px;
+        padding-bottom: 20px;
+      }
+    }
+@media (max-width:640px) {
+
+      .nav nav {
+        gap: 16px;
+      }
+    }
+@media (max-width:640px) {
+
+      .nav nav a {
+        font-size: 14px;
+      }
+    }
+/* links must inherit the header colour: the browser's default link blue turned yellow under mix-blend-mode:difference */
+.nav a,.nav a:visited{color:inherit}

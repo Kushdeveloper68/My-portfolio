@@ -1,0 +1,23 @@
+html.js [data-enter] {
+      visibility: hidden;
+    }
+html.loading {
+      background: #0b0b0b;
+    }
+html.loading body {
+      visibility: hidden;
+    }
+html.loading .loader {
+      display: grid;
+      visibility: visible;
+    }
+html.loading .sec-hero .fluid {
+      visibility: visible;
+    }
+html.loading .ld-num {
+      display: grid;
+      visibility: visible;
+    }
+html.js #obj {
+      visibility: hidden;
+    }html.loading{overflow:hidden}

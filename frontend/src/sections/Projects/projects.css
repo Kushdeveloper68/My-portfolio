@@ -1,0 +1,115 @@
+
+
+
+.sec-projects{
+  --bg:#f2f1ee;
+  --ink:#111111;
+  --accent:#c4441f;
+}
+.sec-projects{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  height:160vh;   /* the stage below sticks, so the circle stays put while the section scrolls past */
+}
+
+.sec-projects .stage{
+  --cd:600px;
+  position:sticky;top:0;
+  width:100%;height:100vh;
+  overflow:hidden;
+}
+
+/* CARDS: positioned by JS around the circle */
+.sec-projects .card{
+  position:absolute;
+  z-index:1;
+  overflow:hidden;
+  background:#e5e2da;
+  color:#fff;
+  text-decoration:none;
+  cursor:pointer;
+  opacity:0;
+  transform:translate(var(--tx),var(--ty)) rotate(var(--rot)) scale(.72);
+  pointer-events:none;
+  transition:
+    opacity .45s ease,
+    transform .6s cubic-bezier(.7,0,.2,1);
+  transition-delay:0s;
+}
+.sec-projects .stage.open .card{
+  opacity:1;
+  transform:rotate(var(--rot));
+  pointer-events:auto;
+  transition:
+    opacity .8s ease,
+    transform 1s cubic-bezier(.2,.8,.2,1);
+  transition-delay:calc(.28s + var(--i) * 75ms);
+}
+.sec-projects .card:hover{z-index:2;}
+.sec-projects .card canvas{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  display:block;
+}
+.sec-projects .card::after{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(0deg,rgba(0,0,0,.4),transparent 38%);
+  pointer-events:none;
+}
+.sec-projects .card h3{
+  position:absolute;
+  left:14px;bottom:12px;
+  z-index:2;
+  font-weight:500;
+  font-size:13px;
+  letter-spacing:.01em;
+  pointer-events:none;
+}
+.sec-projects .card .arrow{
+  position:absolute;
+  top:12px;right:12px;
+  z-index:2;
+  width:24px;height:24px;
+  opacity:0;
+  transform:translate(-10px,10px);
+  transition:opacity .4s ease, transform .5s cubic-bezier(.2,.8,.2,1);
+  pointer-events:none;
+}
+.sec-projects .card:hover .arrow{opacity:1;transform:none;}
+.sec-projects .card .arrow path{fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:square;}
+
+/* THE CIRCLE: sits above the cards so they tuck behind its edge */
+.sec-projects .circle{
+  position:absolute;
+  left:50%;top:50%;
+  width:var(--cd);height:var(--cd);
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:transparent;
+  color:var(--bg);
+  border:none;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  z-index:5;
+  overflow:hidden;
+  container-type:size;
+  transition:
+    width 1s cubic-bezier(.7,0,.2,1),
+    height 1s cubic-bezier(.7,0,.2,1);
+}
+.sec-projects .circle .quote{
+  font-family:'Instrument Serif',serif;
+  font-size:clamp(9px,8cqw,64px);
+  line-height:1.1;
+  letter-spacing:-.01em;
+  text-align:center;
+  padding:0 12%;
+}
+.sec-projects .circle .quote em{font-style:italic;}
+.sec-projects .circle .quote .acc{color:var(--accent);}
+
+.sec-projects .blob{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible;}
+.sec-projects .fluid{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}

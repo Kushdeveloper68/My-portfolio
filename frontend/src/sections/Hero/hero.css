@@ -1,0 +1,507 @@
+
+    .sec-hero {
+      --bg: #f2f1ee;
+      --ink: #121212;
+      --muted: #5b5a56;
+      /* text is drawn with "difference", so it shows as ink on paper and flips to white inside the ink trail.
+     --d is (paper minus ink), --dm is (paper minus muted grey) */
+      --d: #e0dfdc;
+      --dm: #979798;
+      --edge: clamp(20px, 4vw, 56px);
+      --ease: cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .sec-hero {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Mona Sans', system-ui, sans-serif;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sec-hero ::selection {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .sec-hero a {
+      color: inherit;
+    }
+
+    .sec-hero :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    /* LOADER: black from the first paint, the counter sits on top of the black sheet */
+
+    .sec-hero .loader {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: #0b0b0b;
+      color: #f2f1ee;
+      place-items: center;
+      cursor: progress;
+    }
+
+    .sec-hero .loader.live {
+      display: grid;
+      visibility: visible;
+    }
+
+    .sec-hero .ld-num {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 121;
+      place-items: center;
+      pointer-events: none;
+      color: #f2f1ee;
+      mix-blend-mode: difference;
+      font-weight: 400;
+      font-size: clamp(96px, 26vw, 380px);
+      line-height: .85;
+      letter-spacing: -.05em;
+      font-variation-settings: "wdth" var(--lw, 125);
+      font-variant-numeric: tabular-nums;
+      opacity: 0;
+    }
+
+    .sec-hero .ld-num.live {
+      display: grid;
+      visibility: visible;
+    }
+
+    .sec-hero .ld-cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: clamp(24px, 5vh, 48px);
+      display: flex;
+      justify-content: center;
+      gap: clamp(18px, 4vw, 40px);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .sec-hero .ld-cap span {
+      opacity: .28;
+      transition: opacity .35s;
+    }
+
+    .sec-hero .ld-cap span.on {
+      opacity: 1;
+    }
+
+    /* fallback tear when there is no WebGL2: a circular hole that opens */
+    .sec-hero .loader.mask {
+      -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent calc(var(--r, 0) * 1px), #000 calc(var(--r, 0) * 1px + 2px));
+      mask-image: radial-gradient(circle at 50% 50%, transparent calc(var(--r, 0) * 1px), #000 calc(var(--r, 0) * 1px + 2px));
+    }
+
+    /* the ink lives under the page content, so text can invert on top of it */
+    .sec-hero #ink,
+.sec-hero .fluid {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .sec-hero #obj {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 40;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    /* NAV */
+
+    .sec-hero .link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 1px;
+      background: currentColor;
+      transform-origin: left;
+    }
+
+    /* HERO */
+    .sec-hero .hero {
+      position: relative;
+      min-height: 100svh;
+      padding: clamp(96px, 14vh, 128px) var(--edge) clamp(24px, 5vh, 52px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 36px;
+    }
+
+    .sec-hero h1 {
+      position: relative;
+      color: var(--d);
+      font-weight: 400;
+      font-size: clamp(36px, min(9.6vw, calc((100svh - 392px) / 3.95)), 200px);
+      line-height: .94;
+      letter-spacing: -.045em;
+    }
+
+    .sec-hero .ln {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .sec-hero .w {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .sec-hero .cm {
+      display: inline-block;
+      overflow: clip;
+      padding: 0 .02em .14em;
+      margin: 0 -.02em -.14em;
+    }
+
+    .sec-hero h1.open .cm {
+      overflow: visible;
+    }
+
+    .sec-hero .ch {
+      --w: 88;
+      display: inline-block;
+      mix-blend-mode: difference;
+      font-variation-settings: "wdth" var(--w);
+      will-change: transform;
+    }
+
+    .sec-hero .w.em {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.1em;
+      letter-spacing: -.02em;
+    }
+
+    .sec-hero .w.em .ch {
+      font-variation-settings: normal;
+    }
+
+    .sec-hero .pill {
+      display: inline-block;
+      width: 1.9em;
+      height: .7em;
+      margin: 0 .1em;
+      border-radius: 999px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #d9d9d6, #a9a8a4);
+      vertical-align: baseline;
+    }
+
+    .sec-hero .pill img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(1) contrast(1.08);
+      transition: transform .9s var(--ease);
+    }
+
+    .sec-hero .pill:hover img {
+      transform: scale(1.05);
+    }
+
+    /* the resting place of the laptop; it leaves this spot when the cursor moves */
+    .sec-hero .art {
+      position: absolute;
+      right: var(--edge);
+      top: clamp(88px, 12vh, 112px);
+      width: min(38vw, 580px);
+      height: calc(100svh - 330px);
+      pointer-events: none;
+    }
+
+    /* FOOT */
+    .sec-hero .foot {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 24px;
+      row-gap: 28px;
+      align-items: end;
+    }
+
+    .sec-hero .foot-l {
+      grid-column: 1 / span 5;
+    }
+
+    .sec-hero .lead {
+      font-size: clamp(17px, 1.45vw, 21px);
+      line-height: 1.5;
+      color: var(--dm);
+      mix-blend-mode: difference;
+      max-width: 34em;
+    }
+
+    .sec-hero .cta {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .sec-hero .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      height: 54px;
+      padding: 0 24px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: .01em;
+      text-decoration: none;
+      box-shadow: inset 0 0 0 1.5px var(--ink);
+      transition: transform .35s var(--ease), background-color .3s, color .3s;
+    }
+
+    .sec-hero .btn svg {
+      width: 15px;
+      height: 15px;
+      transition: transform .4s var(--ease);
+    }
+
+    .sec-hero .btn:hover {
+      transform: translateY(-2px);
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .sec-hero .btn:hover svg {
+      transform: translate(3px, -3px);
+    }
+
+    .sec-hero .btn:active {
+      transform: translateY(0) scale(.98);
+    }
+
+    .sec-hero .link {
+      position: relative;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 6px 0;
+      color: var(--d);
+      mix-blend-mode: difference;
+    }
+
+    .sec-hero .link:hover::after {
+      animation: sec-hero-draw .5s var(--ease);
+    }
+
+    @keyframes sec-hero-draw {
+      from {
+        transform: scaleX(0);
+      }
+
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    /* SOCIALS */
+    .sec-hero .social {
+      grid-column: 8 / span 5;
+      justify-self: end;
+      display: grid;
+      gap: 14px;
+      justify-items: end;
+    }
+
+    .sec-hero .social-l {
+      font-size: 14px;
+      color: var(--dm);
+      mix-blend-mode: difference;
+    }
+
+    .sec-hero .icons {
+      list-style: none;
+      display: flex;
+      gap: 10px;
+    }
+
+    .sec-hero .icons a {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--d);
+      color: var(--d);
+      mix-blend-mode: difference;
+      transition: transform .35s var(--ease), background-color .3s, color .3s;
+    }
+
+    .sec-hero .icons a:hover {
+      background: var(--d);
+      color: #000;
+      transform: translateY(-3px);
+    }
+
+    .sec-hero .icons a:active {
+      transform: translateY(0) scale(.96);
+    }
+
+    .sec-hero .icons svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    /* old browsers without blend modes: plain ink on paper */
+    @supports not (mix-blend-mode:difference) {
+
+      .sec-hero h1,
+.sec-hero .lead,
+.sec-hero .link,
+.sec-hero .social-l,
+.sec-hero .icons a {
+        color: var(--ink);
+      }
+
+      .sec-hero .icons a {
+        border-color: var(--ink);
+      }
+
+      .sec-hero .icons a:hover {
+        background: var(--ink);
+        color: var(--bg);
+      }
+
+      .sec-hero .lead,
+.sec-hero .social-l {
+        color: var(--muted);
+      }
+    }
+
+    @media (max-width:1023px) and (min-width:768px) {
+      .sec-hero .art {
+        width: min(36vw, 320px);
+        height: max(240px, calc(100svh - 560px));
+      }
+
+      .sec-hero .foot-l {
+        grid-column: 1 / span 8;
+      }
+
+      .sec-hero .social {
+        grid-column: 1 / -1;
+        justify-self: start;
+        justify-items: start;
+      }
+
+      .sec-hero .social-l {
+        display: none;
+      }
+    }
+
+    @media (max-width:767px) {
+      .sec-hero h1 {
+        font-size: clamp(36px, min(14.4vw, calc((100svh - 610px) / 3.95)), 200px);
+      }
+
+      .sec-hero .art {
+        position: relative;
+        right: auto;
+        top: auto;
+        width: 100%;
+        height: clamp(150px, 21svh, 300px);
+      }
+
+      .sec-hero .foot-l {
+        grid-column: 1 / span 8;
+      }
+
+      .sec-hero .social {
+        grid-column: 1 / -1;
+        justify-self: start;
+        justify-items: start;
+      }
+    }
+
+    @media (max-width:640px) {
+
+      .sec-hero .hero {
+        gap: 24px;
+      }
+
+      .sec-hero h1 {
+        font-size: clamp(40px, 16.6vw, 84px);
+        line-height: .96;
+      }
+
+      .sec-hero .ln {
+        display: inline;
+        white-space: normal;
+      }
+
+      .sec-hero .art {
+        height: clamp(120px, 17svh, 200px);
+      }
+
+      .sec-hero .foot-l {
+        grid-column: 1 / -1;
+      }
+
+      .sec-hero .cta {
+        margin-top: 22px;
+        gap: 22px;
+      }
+
+      .sec-hero .btn {
+        height: 52px;
+      }
+
+      .sec-hero .social-l {
+        display: none;
+      }
+
+      .sec-hero .icons a {
+        width: 46px;
+        height: 46px;
+      }
+
+      .sec-hero .icons svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    @media (max-width:640px) and (max-height:720px) {
+
+      .sec-hero .art,
+.sec-hero #obj {
+        display: none;
+      }
+
+      .sec-hero h1 {
+        font-size: clamp(36px, 14vw, 76px);
+      }
+
+      .sec-hero .lead {
+        font-size: 16px;
+      }
+    }
+  

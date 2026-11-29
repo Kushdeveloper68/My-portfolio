@@ -1,0 +1,92 @@
+
+.sec-contact{--bg:#f2f1ee;--ink:#121212;--lt:#f2f1ee;--lm:rgba(242,241,238,.55);--accent:#c4441f;--fs:clamp(20px,2.45vw,40px);--big:clamp(64px,12.5vw,220px);--small:clamp(36px,4.6vw,76px)}
+.sec-contact{background:var(--bg);color:var(--lt);font-family:'Mona Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.sec-contact ::selection{background:var(--lt);color:var(--ink)}
+.sec-contact .fluid,
+.sec-contact .fbink{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.sec-contact .fbink{background:var(--ink);clip-path:circle(0px at 0% 0%)}
+.sec-contact .contact,
+.sec-contact .footer{position:relative;z-index:2}
+
+/* ---------- contact ---------- */
+.sec-contact .contact{height:100vh}
+.sec-contact .stage{position:absolute;inset:0;overflow:hidden}
+.sec-contact .dear{position:absolute;left:50%;top:50%;z-index:3;white-space:nowrap;font:italic 400 var(--big)/1 'Instrument Serif',serif;letter-spacing:-.03em;opacity:0;will-change:transform;pointer-events:none}
+.sec-contact .dear span{display:inline-block}.sec-contact .dear .kush{color:var(--accent)}
+.sec-contact .letter{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.sec-contact .stage.live .letter,
+.sec-contact .stage.live .btn.send{pointer-events:auto}
+.sec-contact .column{width:min(780px,86vw)}
+.sec-contact .ph{font:italic 400 var(--small)/1 'Instrument Serif',serif;letter-spacing:-.03em;margin-bottom:.55em;visibility:hidden;width:fit-content}
+.sec-contact .sentence{font:400 var(--fs)/1.4 'Instrument Serif',serif;letter-spacing:-.015em;text-align:center}
+.sec-contact .w{display:inline-block}
+.sec-contact .blank{border:0;outline:0;background:transparent;color:var(--lt);font:italic 400 1em/1.1 'Instrument Serif',serif;letter-spacing:-.015em;caret-color:var(--accent);text-align:center;padding-bottom:.06em;min-width:2.2ch;max-width:100%;
+  background-image:radial-gradient(circle,currentColor 1.1px,transparent 1.6px),linear-gradient(currentColor,currentColor);background-size:9px 4px,0% 2px;background-repeat:repeat-x,no-repeat;background-position:0 100%,0 100%;transition:background-size .7s cubic-bezier(.2,.8,.2,1)}
+.sec-contact .blank:focus{background-size:9px 4px,100% 2px}
+.sec-contact .blank::placeholder{color:var(--lm)}
+.sec-contact .blank.shake,
+.sec-contact .ta.shake{animation:sec-contact-shake .5s}
+@keyframes sec-contact-shake{20%{translate:-9px 0}45%{translate:8px 0}70%{translate:-4px 0}100%{translate:0 0}}
+.sec-contact .roller{display:inline-block;position:relative;overflow:hidden;height:1.18em;vertical-align:bottom;cursor:pointer;outline:0;font:800 .86em/1.18 'Mona Sans',sans-serif;letter-spacing:-.04em;font-variation-settings:'wdth' 100}
+.sec-contact .rl{display:block}.sec-contact .rl span{display:block;height:1.18em;white-space:nowrap}
+.sec-contact .roller:focus-visible{text-decoration:underline;text-underline-offset:.12em}
+.sec-contact .flip{display:inline-block;overflow:hidden;vertical-align:bottom;height:1.2em;line-height:1.2}
+.sec-contact .ta{display:block;width:100%;margin-top:.4em;resize:none;overflow:hidden;text-align:center;font:italic 400 var(--fs)/1.4 'Instrument Serif',serif;letter-spacing:-.015em;color:var(--lt);background:transparent;border:0;outline:0;caret-color:var(--accent);min-height:1.5em;padding-bottom:.08em;
+  background-image:radial-gradient(circle,currentColor 1.1px,transparent 1.6px),linear-gradient(currentColor,currentColor);background-size:9px 4px,0% 2px;background-repeat:repeat-x,no-repeat;background-position:0 100%,0 100%;transition:background-size .7s cubic-bezier(.2,.8,.2,1)}
+.sec-contact .ta:focus{background-size:9px 4px,100% 2px}
+.sec-contact .ta::placeholder{color:var(--lm)}
+.sec-contact .msg{margin-top:14px;min-height:1.4em;font-size:14px;color:var(--accent);text-align:center}
+.sec-contact .sendrow{display:flex;justify-content:flex-end;margin-top:clamp(22px,4vh,44px)}
+
+/* white buttons */
+.sec-contact .btn{--px:50%;--py:50%;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:18px;padding:8px 8px 8px 28px;border-radius:999px;background:var(--lt);color:var(--ink);text-decoration:none;border:0;cursor:pointer;font:600 15px/1 'Mona Sans',sans-serif;letter-spacing:.01em;box-shadow:inset 0 0 0 1.5px var(--lt);transition:translate .35s cubic-bezier(.2,.8,.2,1),scale .25s,color .35s .08s;-webkit-tap-highlight-color:transparent}
+.sec-contact .btn:active{scale:.95}
+.sec-contact .btn .fill{position:absolute;z-index:-1;left:var(--px);top:var(--py);width:0;height:0;border-radius:50%;background:var(--ink);translate:-50% -50%;transition:width .65s cubic-bezier(.2,.7,.2,1),height .65s cubic-bezier(.2,.7,.2,1)}
+.sec-contact .btn .shine{position:absolute;z-index:1;top:0;bottom:0;left:0;width:34%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:translateX(-170%) skewX(-20deg);mix-blend-mode:overlay;animation:sec-contact-shine 3.8s ease-in-out 1.2s infinite}
+@keyframes sec-contact-shine{0%,55%{transform:translateX(-170%) skewX(-20deg)}100%{transform:translateX(520%) skewX(-20deg)}}
+.sec-contact .btn .bar{position:absolute;z-index:-1;left:0;bottom:0;height:100%;width:100%;background:rgba(18,18,18,.14);transform-origin:left;transform:scaleX(0)}
+.sec-contact .btn .lab{position:relative;display:block;height:1.25em;line-height:1.25;overflow:hidden}
+.sec-contact .btn .lab span{display:block;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.sec-contact .btn .lab span+span{position:absolute;left:0;top:100%}
+.sec-contact .btn .arr{position:relative;display:grid;place-items:center;overflow:hidden;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--lt);font-size:19px;transition:background .35s,color .35s}
+.sec-contact .btn .arr i{grid-area:1/1;font-style:normal;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.sec-contact .btn .arr i+i{transform:translate(-160%,160%)}
+.sec-contact .btn .arr i:first-child{animation:sec-contact-bob 2.2s ease-in-out infinite}
+.sec-contact .resume .arr i+i{transform:translate(0,-160%)}
+@keyframes sec-contact-bob{0%,100%{translate:0 0}50%{translate:2px -2px}}
+.sec-contact .resume .arr i:first-child{animation-name:sec-contact-bobd}
+@keyframes sec-contact-bobd{0%,100%{translate:0 -2px}50%{translate:0 3px}}
+@media(hover:hover){.sec-contact .btn:hover{color:var(--lt)}.sec-contact .btn:hover .fill{width:640px;height:640px}.sec-contact .btn:hover .lab span{transform:translateY(-100%)}.sec-contact .btn:hover .arr{background:var(--lt);color:var(--ink)}
+  .sec-contact .btn:hover .arr i:first-child{transform:translate(160%,-160%)}.sec-contact .btn:hover .arr i+i{transform:none}.sec-contact .resume:hover .arr i:first-child{transform:translate(0,160%)}}
+.sec-contact .btn:focus-visible{outline:2px solid var(--lt);outline-offset:5px}
+.sec-contact .ring{position:fixed;left:0;top:0;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--lt);pointer-events:none;z-index:6;opacity:0}
+
+/* after sending */
+.sec-contact .done{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;padding:0 6vw;visibility:hidden;z-index:4;pointer-events:none}
+.sec-contact .big{font:800 clamp(40px,8vw,130px)/1.04 'Mona Sans',sans-serif;letter-spacing:-.035em;max-width:1200px;margin:0 auto}
+.sec-contact .big .ew{display:inline-block;margin:0 .1em;will-change:transform,opacity,filter}
+.sec-contact .big .ew.it{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--accent)}
+.sec-contact .under{display:block;width:min(520px,70vw);margin:2vh auto 0;overflow:visible}
+.sec-contact .under path{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round}
+.sec-contact .sub{margin-top:1.2em;font-size:clamp(14px,1.2vw,18px);line-height:1.6;color:var(--lm);opacity:0}
+
+/* cursor word trail */
+.sec-contact #trail{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.sec-contact .tw{position:fixed;font:italic 400 40px/1 'Instrument Serif',serif;letter-spacing:-.02em;color:var(--lt);white-space:nowrap;will-change:transform,opacity}
+
+/* ---------- footer ---------- */
+.sec-contact .footer{height:100vh;overflow:hidden}
+.sec-contact #creative{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.sec-contact .footer .resume{position:absolute;left:6vw;top:14vh;z-index:3}
+.sec-contact .soc{position:absolute;right:6vw;top:14vh;z-index:3;display:flex;flex-direction:column;gap:14px;list-style:none}
+.sec-contact .soc li{display:flex;align-items:center;justify-content:flex-end;gap:18px}
+.sec-contact .soc .nm{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--lt);opacity:0;translate:16px 0;transition:opacity .35s,translate .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.sec-contact .soc a{position:relative;width:54px;height:54px;display:grid;place-items:center;border:1px solid rgba(242,241,238,.7);color:var(--lt);transition:background-color .3s,color .3s,scale .35s cubic-bezier(.2,.8,.2,1)}
+.sec-contact .soc svg{width:21px;height:21px;fill:currentColor}
+.sec-contact .soc li:hover .nm,
+.sec-contact .soc li:focus-within .nm{opacity:1;translate:0 0}
+.sec-contact .soc a:hover,
+.sec-contact .soc a:focus-visible{background:var(--lt);color:var(--ink);scale:1.08;outline:0}
+.sec-contact .copy{position:absolute;left:6vw;bottom:calc(20vw + 26px);z-index:3;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--lm);pointer-events:none}
+.sec-contact .copy b{font-weight:500;color:var(--accent)}
+@media(max-width:900px){.sec-contact .footer .resume{top:12vh}.sec-contact .soc{top:12vh}.sec-contact .soc a{width:46px;height:46px}.sec-contact .copy{bottom:calc(20vw + 16px)}}

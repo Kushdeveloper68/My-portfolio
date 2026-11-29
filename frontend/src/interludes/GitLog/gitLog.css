@@ -1,0 +1,16 @@
+
+.sec-git-log{--bg:#f2f1ee;--ink:#121212;--mute:rgba(18,18,18,.45);--accent:#c4441f}
+.sec-git-log{background:var(--bg);color:var(--ink);font-family:'Mona Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.sec-git-log .gap{height:70vh}
+
+.sec-git-log .log{padding:7vh 0;overflow:hidden}
+.sec-git-log .row{white-space:nowrap;will-change:transform;display:flex;align-items:baseline;width:max-content;padding:0 6vw}
+.sec-git-log .row+.row{margin-top:3vh}
+.sec-git-log .c{display:inline-flex;align-items:baseline;gap:.7em;transition:opacity .4s,color .4s}
+.sec-git-log .c b{font:500 13px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em;color:var(--mute)}
+.sec-git-log .c u{text-decoration:none;font:700 12px/1 'Mona Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.sec-git-log .c em{font:italic 400 clamp(34px,5.2vw,86px)/1.1 'Instrument Serif',serif;letter-spacing:-.02em}
+.sec-git-log .c:hover{color:var(--accent)}
+.sec-git-log .row.r2 .c em{font:800 clamp(30px,4.4vw,72px)/1.1 'Mona Sans',sans-serif;font-style:normal;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.2px var(--ink)}
+.sec-git-log .row.r2 .c:hover em{color:var(--ink)}
+.sec-git-log .dt{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ink);margin:0 3vw;align-self:center;opacity:.35;flex:none}

@@ -1,0 +1,185 @@
+
+.sec-about{
+  --bg:#f2f1ee;
+  --ink:#121212;
+  /* the heading is drawn with "difference": ink on paper, white inside the ink. --d = paper minus ink */
+  --d:#e0dfdc;
+  --edge:clamp(20px,4vw,56px);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+.sec-about{
+  background:var(--bg);color:var(--ink);
+  font-family:'Mona Sans',system-ui,sans-serif;font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+.sec-about ::selection{background:var(--ink);color:var(--bg);}
+
+/* the default (no JavaScript, reduced motion): a calm, readable page */
+.sec-about .about{position:relative;}
+.sec-about .stage{
+  position:relative;background:var(--bg);
+  padding:14vh var(--edge) 12vh;overflow:hidden;
+}
+.sec-about .sentence{
+  position:relative;
+  color:var(--d);font-weight:400;
+  font-size:clamp(38px,11.4vw,150px);line-height:.94;letter-spacing:-.045em;
+  margin-bottom:8vh;
+}
+.sec-about .ln{display:block;white-space:nowrap;}
+.sec-about .hw{display:inline-block;white-space:nowrap;}
+.sec-about .live{display:inline-block;white-space:nowrap;font-weight:inherit;cursor:pointer;}
+.sec-about .live.em{font-family:'Instrument Serif',serif;font-style:italic;font-size:1.1em;letter-spacing:-.02em;}
+.sec-about .ch{
+  --w:88;
+  display:inline-block;mix-blend-mode:difference;
+  font-variation-settings:"wdth" var(--w);
+}
+.sec-about .live.em .ch{font-variation-settings:normal;}
+
+.sec-about .pill{
+  display:inline-block;width:0;height:.7em;margin:0;
+  border-radius:999px;overflow:hidden;background:var(--ink);vertical-align:baseline;
+}
+.sec-about .pill svg{display:block;width:100%;height:100%;}
+.sec-about .pill svg *{fill:none;stroke:var(--bg);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
+
+.sec-about .para{
+  position:relative;
+  max-width:min(46ch,100%);
+  font-size:clamp(20px,2.5vw,38px);line-height:1.26;letter-spacing:-.012em;
+}
+.sec-about .pw{display:inline-block;color:var(--ink);}
+
+.sec-about .desk{display:none;}
+.sec-about .fluid{display:none;}
+
+/* THE PINNED EXPERIENCE */
+.sec-about.pinned .about{height:720vh;}
+.sec-about.pinned .stage{
+  position:sticky;top:0;height:100vh;padding:0 var(--edge);
+  display:grid;align-items:center;touch-action:pan-y;
+}
+.sec-about.pinned .sentence,
+.sec-about.pinned .para{grid-area:1 / 1;margin:0;}
+.sec-about.pinned .desk{
+  display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden;
+}
+.sec-about.pinned .fluid{
+  display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+}
+/* the paragraph is white: nearly invisible on paper, bright inside the ink. A thin outline is the ghost */
+.sec-about.pinned .pw{
+  color:#fff;-webkit-text-stroke:1px rgba(18,18,18,.24);opacity:0;
+}
+.sec-about.pinned.noink .pw{color:var(--ink);-webkit-text-stroke:0;}
+
+.sec-about .it{position:absolute;left:0;top:0;will-change:transform;}
+.sec-about .it img{display:block;width:100%;height:100%;}
+.sec-about .fr{
+  width:100%;height:100%;padding:12px;background:#fbfaf7;
+  border:2px solid #8f8e89;border-radius:3px;
+}
+.sec-about .fr img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08);}
+.sec-about .fr svg{width:100%;height:100%;}
+
+/* Refined developer sequence — centered, black typography, scroll-led motion */
+.sec-about.pinned .stage{ text-align:center; }
+.sec-about.pinned .sentence{
+  width:min(1120px,100%); margin:0 auto;
+  text-align:center; justify-self:center; align-self:center;
+  color:var(--ink); z-index:4;
+}
+.sec-about.pinned .sentence .ch{
+  color:transparent;
+  -webkit-text-stroke:1.25px var(--ink);
+  text-stroke:1.25px var(--ink);
+  mix-blend-mode:normal;
+}
+.sec-about.pinned .sentence .live{cursor:pointer}
+.sec-about.pinned .developer-word{
+  grid-area:1 / 1; position:relative; z-index:5;
+  width:100%; display:flex; justify-content:center; align-items:center;
+  white-space:nowrap; pointer-events:none;
+  font-family:'Space Grotesk','Mona Sans',sans-serif;
+  font-size:clamp(64px,15.1vw,204px);
+  line-height:.82; font-weight:600; letter-spacing:-.095em;
+  color:var(--ink);
+}
+.sec-about.pinned .dev-letter{
+  display:inline-block; position:relative;
+  color:transparent;
+  -webkit-text-stroke:1.35px rgba(18,18,18,.52);
+  transform-origin:50% 60%; opacity:0;
+  will-change:transform,opacity,color;
+}
+.sec-about.pinned .para{
+  grid-area:1 / 1; position:relative; z-index:3;
+  width:min(850px,90%); max-width:850px; margin:0 auto;
+  justify-self:center; align-self:center;
+  text-align:center; color:#6b6964;
+  font-size:clamp(20px,2.7vw,38px); line-height:1.34;
+  letter-spacing:-.03em; font-weight:380;
+  font-variation-settings:"wdth" 92;
+}
+.sec-about.pinned .copy-word{
+  display:inline-block; color:inherit; opacity:0;
+  filter:blur(8px); transform:translate3d(0,24px,0) scale(.96);
+  will-change:transform,opacity,filter;
+}
+.sec-about.pinned .target-word{display:inline-block; position:relative; white-space:nowrap;}
+/* the words that receive a letter: same face as DEVELOPER, so every glyph lands seamlessly */
+.sec-about.pinned .copy-word.key{
+  color:var(--ink);
+  font-family:'Space Grotesk','Mona Sans',sans-serif; font-weight:600;
+  letter-spacing:-.055em; font-variation-settings:normal;
+}
+.sec-about.pinned .copy-word.key .target-word::before{
+  content:""; position:absolute; left:0; right:0; bottom:.02em; height:.09em;
+  background:rgba(18,18,18,.10); border-radius:2px;
+  transform:scaleX(var(--u,0)); transform-origin:left;
+}
+/* editorial accents */
+.sec-about.pinned .copy-word.serif{
+  font-family:'Instrument Serif',serif; font-style:italic; font-weight:400;
+  font-size:1.14em; letter-spacing:-.01em; color:var(--ink);
+  font-variation-settings:normal;
+}
+.sec-about.pinned .slot{
+  display:inline-block; position:relative;
+  color:rgba(18,18,18,0);
+}
+.sec-about.pinned .slot::after{
+  content:""; position:absolute; left:8%; right:8%; bottom:.06em;
+  height:1.5px; background:rgba(18,18,18,.45);
+  transform-origin:center; transition:opacity .35s, transform .35s;
+}
+.sec-about.pinned .slot.filled::after{opacity:0; transform:scaleX(0);}
+.sec-about.pinned .sentence,
+.sec-about.pinned .para{pointer-events:none;}
+.sec-about.pinned .sentence .live{pointer-events:auto;}
+.sec-about.pinned .fluid{z-index:1;}
+@media(max-width:700px){
+  .sec-about.pinned .stage{padding-inline:18px;}
+  .sec-about.pinned .sentence{font-size:clamp(34px,9.5vw,64px);line-height:1.02;}
+  .sec-about.pinned .developer-word{font-size:clamp(48px,14vw,90px);letter-spacing:-.1em;}
+  .sec-about.pinned .dev-letter{-webkit-text-stroke-width:1px;}
+  .sec-about.pinned .para{width:94%;font-size:clamp(17px,4.3vw,23px);line-height:1.38;letter-spacing:-.025em;}
+}
+
+/* ink inversion (same trick as the hero): text is drawn with "difference", so it is ink on paper and flips to white inside the ink */
+.sec-about{--dm:#87888a;--accent:#c4441f}
+.sec-about.inkon .fluid{z-index:0}
+.sec-about.inkon.pinned .sentence,
+.sec-about.inkon.pinned .para,
+.sec-about.inkon.pinned .developer-word{z-index:auto}
+.sec-about.inkon.pinned .sentence .ch{mix-blend-mode:difference}
+.sec-about.inkon.pinned .sentence .live.em .ch{mix-blend-mode:normal}
+.sec-about.inkon.pinned .dev-letter{mix-blend-mode:difference}
+.sec-about.inkon.pinned .para{color:var(--dm)}
+.sec-about.inkon.pinned .copy-word{mix-blend-mode:difference}
+.sec-about.inkon.pinned .copy-word.key,
+.sec-about.inkon.pinned .copy-word.serif{color:var(--d)}
+.sec-about.inkon.pinned .copy-word.key .target-word::before{background:rgba(224,223,220,.10)}
+.sec-about.inkon.pinned .slot::after{background:rgba(224,223,220,.45)}
+

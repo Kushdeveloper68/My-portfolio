@@ -1,8 +1,23 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Loader gate: runs before first paint so the page starts black (hero loader) and never flashes. -->
+    <script>
+      (function () {
+        var r = document.documentElement;
+        r.classList.add('js');
+        var ONCE = false; /* true = show the loader only once per browser session */
+        var skip = false;
+        try { if (ONCE && sessionStorage.getItem('kush-portfolio-seen')) skip = true; } catch (e) { }
+        if (!skip && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          r.classList.add('loading');
+          setTimeout(function () { r.classList.remove('loading'); }, 9000); /* safety: never stay black */
+        }
+      })();
+    </script>
 
     <!-- Primary Meta -->
     <meta name="author" content="Kush Pandit" />
@@ -13,15 +28,14 @@
     <meta name="keywords" content="Kush Pandit, Full Stack Developer, React Developer, Node.js, MERN Stack, Web Developer Gujarat, India, Gandhidham" />
     <meta name="robots" content="index, follow" />
 
-    <!-- Canonical -->
-    <link rel="canonical" href="https://kushpandit.dev" />
-    <!-- NOTE: apna actual domain yahan daalo -->
+    <!-- Canonical (put your real domain here) -->
+    <link rel="canonical" href="https://kushdeveloper.me" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Kush Pandit | Full-Stack Web Developer Portfolio" />
-    <meta property="og:description" content="Full-Stack Web Developer specializing in React, Node.js, and MongoDB. View projects, skills, and certifications." />
-    <meta property="og:url" content="https://kushpandit.dev" />
+    <meta property="og:description" content="Full-Stack Web Developer specializing in React, Node.js, and MongoDB. View projects, skills, and services." />
+    <meta property="og:url" content="https://kushdeveloper.me" />
     <meta property="og:image" content="/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -35,23 +49,17 @@
     <meta name="twitter:image" content="/og-image.png" />
     <meta name="twitter:creator" content="@kushdeveloper68" />
 
-    <!-- Favicon — PNG better than JPG -->
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <title>Kush Pandit | Full Stack Developer | React & Node.js Developer</title>
 
-    <!-- Fonts — SINGLE request, display=swap for FCP -->
+    <!-- Fonts: one request for every section (Mona Sans, Instrument Serif, Space Grotesk, Inter) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@300;400;500&family=Space+Grotesk:wght@400;500;700&display=swap"
-    />
-    <!-- Material Symbols alag rakho kyunki yeh icon font hai -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
-      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500&display=swap"
     />
   </head>
   <body>
